@@ -32,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: npm ci
-      - name: UI tests in all three browsers, inside the container
-        run: npx playwright test --project=chromium --project=firefox --project=webkit
+      - name: UI and visual tests, inside the container
+        run: npx playwright test --project=chromium --project=firefox --project=webkit --project=visual
         env:
           HOME: /root

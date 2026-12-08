@@ -54,12 +54,8 @@ jobs:
         if: matrix.project == 'qamadeeasy-playwright-framework'
         run: |
           npm run check
-          if [ "$RUNNER_OS" = "Linux" ]; then
-            npx playwright test
-          else
-            # visual baselines in the repo are for Linux; Windows makes its own with --update-snapshots
-            npx playwright test --project=chromium --project=firefox --project=webkit --project=api --project=data --project=a11y
-          fi
+          # visual baselines are made in the Playwright Docker image: docker.yml checks them
+          npx playwright test --project=chromium --project=firefox --project=webkit --project=api --project=data --project=a11y
 
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() && matrix.project != 'ts-basics' }}

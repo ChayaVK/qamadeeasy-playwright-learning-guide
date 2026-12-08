@@ -2,6 +2,9 @@
 import { test, expect } from '../../fixtures/shop';
 
 test.describe.configure({ mode: 'default' });    // these tests share one cart: run them in order
+test.use({ shopper: { email: 'isha.kapoor@example.com', password: 'Customer@123', firstName: 'Isha' } });
+// Isha's cart is used only here, and only in one browser, so no other test can touch it
+test.skip(({ browserName, isMobile }) => browserName !== 'chromium' || isMobile, 'runs in desktop Chromium only');
 
 test('the cart starts empty and a logged-in page is ready', async ({ loggedInPage, shopper, runId }) => {
   console.log(`${shopper.firstName} is logged in (${runId})`);

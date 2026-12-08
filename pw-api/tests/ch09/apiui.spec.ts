@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { ApiClient } from '../../api/ApiClient';
+
 test('cart set up through the API, checked in the browser', async ({ page }) => {
   const api = new ApiClient(page.request);                  // page.request shares the page's cookies
   await api.login('diya.menon@example.com', 'Customer@123');
@@ -15,6 +16,7 @@ test('cart set up through the API, checked in the browser', async ({ page }) => 
   await expect(page.getByTestId('item-qty')).toHaveText('2');
   await expect(page.getByTestId('total')).toContainText('2,998');
 });
+
 test('order placed in the browser, checked through the API', async ({ page }) => {
   await page.goto('/login');
   await page.getByLabel('Email').fill('customer@qamadeeasy.shop');

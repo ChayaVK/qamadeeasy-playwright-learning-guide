@@ -26,6 +26,7 @@ jobs:
         with:
           name: baselines
           path: qamadeeasy-playwright-framework/tests/visual/
+
   commit:
     needs: make
     runs-on: ubuntu-latest

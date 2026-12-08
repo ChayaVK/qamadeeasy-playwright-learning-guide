@@ -1,4 +1,5 @@
 import { test, expect } from '../../fixtures/shop';
+
 test('a shopper buys a mouse in every browser', { tag: '@journey' }, async ({ loggedInPage: page, shopper }) => {
   await test.step('find the product', async () => {
     await page.goto('/products?search=mouse');

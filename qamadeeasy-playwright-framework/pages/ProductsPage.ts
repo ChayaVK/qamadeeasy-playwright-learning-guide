@@ -1,6 +1,7 @@
 import { Locator, Page } from '@playwright/test';
 import { Header } from '../components/Header';
 import { step } from '../utils/step';
+
 export class ProductsPage {
   readonly header: Header;
   readonly cards: Locator;

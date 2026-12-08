@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 test.use({ video: 'on' });     // record a video of every test in this file
 
 test('a recorded run', async ({ page }) => {

@@ -1,4 +1,5 @@
 import { test, expect } from '../../api/fixtures';
+
 test('a new product can be read and found by search', async ({ request, adminApi, tempProduct }) => {
   console.log('Made for this test:', tempProduct.id, tempProduct.name);
 

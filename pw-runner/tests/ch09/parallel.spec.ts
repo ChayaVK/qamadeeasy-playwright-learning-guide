@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 for (const n of [1, 2, 3, 4, 5, 6]) {
   test(`page ${n} of the playground`, async ({ page }, testInfo) => {
     console.log(`test ${n} → worker ${testInfo.workerIndex}`);

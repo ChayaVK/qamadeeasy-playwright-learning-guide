@@ -21,6 +21,7 @@ jobs:
         with:
           name: docker-report
           path: qamadeeasy-playwright-framework/playwright-report/
+
   container:
     runs-on: ubuntu-latest
     timeout-minutes: 30

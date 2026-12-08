@@ -14,6 +14,7 @@ test('add one item to the cart', async ({ loggedInPage }) => {
   await loggedInPage.getByRole('button', { name: 'Add to cart' }).click();
   await expect(loggedInPage.getByTestId('cart-count')).toHaveText('1');
 });
+
 test.describe('as Ravi', () => {
   test.use({ shopper: { email: 'customer2@qamadeeasy.shop', password: 'Customer@123', firstName: 'Ravi' } });
   test('Ravi has his own cart', async ({ loggedInPage }) => {

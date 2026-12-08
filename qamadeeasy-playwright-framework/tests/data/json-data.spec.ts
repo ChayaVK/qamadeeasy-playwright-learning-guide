@@ -3,6 +3,7 @@ import { readJson } from '../../utils/json';
 import { newCustomer } from '../../utils/factory';
 
 test.use({ storageState: { cookies: [], origins: [] } });
+
 type BadLogin = { case: string; email: string; password: string; error: string };
 const badLogins = readJson<BadLogin[]>('data/bad-logins.json');
 
@@ -13,6 +14,7 @@ for (const row of badLogins) {
     await expect(loginPage.error).toContainText(row.error);
   });
 }
+
 test('a brand-new customer can register', async ({ page }) => {
   const customer = newCustomer();
   console.log('New customer:', customer.name, customer.email);

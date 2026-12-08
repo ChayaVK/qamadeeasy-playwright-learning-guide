@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+
 export interface NewCustomer {
   name: string;
   email: string;

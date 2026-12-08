@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { ApiClient } from '../../api/ApiClient';
+
 test('a customer buys through the API, from login to invoice', async ({ request }) => {
   const api = new ApiClient(request);
   await api.login('kabir.bose@example.com', 'Customer@123');

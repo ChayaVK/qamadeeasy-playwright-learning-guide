@@ -12,5 +12,5 @@
     "types": ["node"]
   },
   "include": ["**/*.ts"],
-  "exclude": ["node_modules", "playwright-report", "test-results", "allure-report"]
+  "exclude": ["node_modules", "playwright-report", "test-results", "allure-report", ".features-gen"]
 }

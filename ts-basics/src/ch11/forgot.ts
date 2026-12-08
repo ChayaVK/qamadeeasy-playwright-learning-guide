@@ -4,6 +4,7 @@ function save(item: string): Promise<void> {
     resolve();
   }, 200));
 }
+
 async function withoutAwait() {
   save('cart');                              // no await: the promise "floats"
   console.log('done?');                       // runs before the save has finished

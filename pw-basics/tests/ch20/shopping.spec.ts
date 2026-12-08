@@ -1,5 +1,6 @@
 import { test, expect, Page } from '@playwright/test';
 import fs from 'fs';
+
 function rupees(text: string | null): number {        // "₹13,998" → 13998
   return Number((text ?? '').replace(/[^0-9]/g, ''));
 }
@@ -25,6 +26,7 @@ test('a customer buys two Pulse Buds Pro with a coupon', async ({ page }) => {
     await expect(page.getByText('Hi, Asha')).toBeVisible();
     await emptyCart(page);
   });
+
   await test.step('search and open the product', async () => {
     await page.getByRole('searchbox', { name: 'Search products' }).fill('buds');
     await page.getByRole('searchbox', { name: 'Search products' }).press('Enter');
@@ -32,6 +34,7 @@ test('a customer buys two Pulse Buds Pro with a coupon', async ({ page }) => {
     await page.getByRole('link', { name: 'Pulse Buds Pro' }).first().click();
     await expect(page.getByRole('heading', { name: 'Pulse Buds Pro' })).toBeVisible();
   });
+
   const price = await test.step('add 2 to the cart', async () => {
     const price = rupees(await page.locator('#product').getByTestId('product-price').textContent());
     await page.getByRole('button', { name: 'Increase quantity' }).click();
@@ -40,6 +43,7 @@ test('a customer buys two Pulse Buds Pro with a coupon', async ({ page }) => {
     console.log('Price of one:', price);
     return price;
   });
+
   await test.step('check the cart and apply QA10', async () => {
     await page.getByTestId('cart-link').click();
     const row = page.getByTestId('cart-row');
@@ -57,6 +61,7 @@ test('a customer buys two Pulse Buds Pro with a coupon', async ({ page }) => {
     expect(discount).toBe(Math.round(subtotal * 0.1));
     expect(total).toBe(subtotal - discount);
   });
+
   const orderId = await test.step('place the order', async () => {
     await page.getByRole('link', { name: 'Proceed to checkout' }).click();
     await page.getByRole('button', { name: 'Place order' }).click();
@@ -67,6 +72,7 @@ test('a customer buys two Pulse Buds Pro with a coupon', async ({ page }) => {
     console.log('Order placed:', orderId);
     return orderId;
   });
+
   await test.step('download the invoice', async () => {
     const downloadPromise = page.waitForEvent('download');
     await page.getByTestId('download-invoice').click();

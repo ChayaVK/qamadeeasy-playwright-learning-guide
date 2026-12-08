@@ -17,7 +17,9 @@
     "check": "npm run typecheck && npm run lint",
     "report": "playwright show-report",
     "allure": "allure generate allure-results -o allure-report && allure open allure-report",
-    "data:excel": "tsx scripts/make-excel-data.ts"
+    "data:excel": "tsx scripts/make-excel-data.ts",
+    "test:bdd": "bddgen -c playwright.bdd.config.ts && playwright test -c playwright.bdd.config.ts",
+    "bdd:steps": "bddgen export -c playwright.bdd.config.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
@@ -36,6 +38,7 @@
     "eslint": "10.16.0",
     "eslint-plugin-playwright": "2.12.2",
     "exceljs": "4.4.0",
+    "playwright-bdd": "9.2.1",
     "prettier": "3.10.2",
     "tsx": "4.23.15",
     "typescript": "6.0.3",

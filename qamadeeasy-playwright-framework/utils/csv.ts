@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { parse } from 'csv-parse/sync';
 import { stringify } from 'csv-stringify/sync';
+
 /** Reads a CSV file with a header row into a list of objects (all values are text). */
 export function readCsv<T = Record<string, string>>(file: string): T[] {
   return parse(fs.readFileSync(file, 'utf-8'), { columns: true, skip_empty_lines: true, trim: true });

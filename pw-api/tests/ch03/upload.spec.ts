@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 test('upload a profile picture (multipart)', async ({ request }) => {
   const login = await request.post('/api/auth/login', {
     data: { email: 'customer2@qamadeeasy.shop', password: 'Customer@123' },
@@ -14,6 +15,7 @@ test('upload a profile picture (multipart)', async ({ request }) => {
   console.log(response.status(), await response.json());
   await expect(response).toBeOK();
 });
+
 test('failOnStatusCode: throw on any 4xx or 5xx', async ({ request }) => {
   try {
     await request.get('/api/products/999', { failOnStatusCode: true });

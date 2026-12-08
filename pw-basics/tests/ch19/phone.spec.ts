@@ -1,4 +1,5 @@
 import { test, expect, devices } from '@playwright/test';
+
 test.use({ ...devices['Pixel 7'] });       // the screen, touch and user agent of a Pixel 7 phone
 
 test('the shop on a phone', async ({ page }) => {

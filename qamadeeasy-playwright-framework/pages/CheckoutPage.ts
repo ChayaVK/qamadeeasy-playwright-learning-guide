@@ -23,6 +23,14 @@ export class CheckoutPage {
     await this.page.goto(coupon ? `/checkout?coupon=${coupon}` : '/checkout');
   }
 
+  /** The error message under a field, found by the field's label */
+  errorFor(label: string): Locator {
+    return this.page
+      .locator('.field')
+      .filter({ has: this.page.getByLabel(label, { exact: true }) })
+      .locator('.error');
+  }
+
   @step()
   async placeOrder(payment: Payment = 'Cash on delivery'): Promise<number> {
     await this.page.getByLabel(payment, { exact: false }).first().check();

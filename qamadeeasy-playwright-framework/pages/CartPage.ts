@@ -2,6 +2,7 @@ import { Locator, Page } from '@playwright/test';
 import { Header } from '../components/Header';
 import { step } from '../utils/step';
 import { rupees } from '../utils/money';
+
 export class CartPage {
   readonly header: Header;
   readonly rows: Locator;

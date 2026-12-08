@@ -7,3 +7,5 @@ allure-report/
 results/
 .auth/
 .env
+.features-gen/
+cucumber-report/

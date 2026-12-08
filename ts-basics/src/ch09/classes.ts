@@ -16,6 +16,7 @@ ashaCart.add('Pulse Buds Pro');
 ashaCart.add('Aero Wireless Mouse');
 raviCart.add('Nova X1 Phone');
 console.log('Asha has', ashaCart.count(), '| Ravi has', raviCart.count());
+
 class Tester {
   constructor(
     public readonly name: string,        // a field filled from the constructor
@@ -35,6 +36,7 @@ asha.recordPass();
 asha.recordPass();
 console.log(asha.summary());
 // asha.passed = 99;   ← error: 'passed' is private
+
 class Account {
   constructor(protected email: string) {}
   describe(): string {
@@ -49,6 +51,7 @@ class AdminAccount extends Account {      // an AdminAccount IS an Account, plus
 }
 const admin = new AdminAccount('admin@qamadeeasy.shop');
 console.log(admin.describe(), admin.canOpenAdminPanel);
+
 class Header {
   cartCount = 0;
 }

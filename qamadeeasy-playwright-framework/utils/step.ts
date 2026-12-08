@@ -1,4 +1,5 @@
 import { test } from '@playwright/test';
+
 /** Shows a page-object method as a named step in reports and traces. */
 export function step(title?: string) {
   return function <This, Args extends unknown[], Return>(

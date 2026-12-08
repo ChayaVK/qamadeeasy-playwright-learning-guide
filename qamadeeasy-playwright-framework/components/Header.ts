@@ -1,5 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { step } from '../utils/step';
+
 export class Header {
   readonly searchBox: Locator;
   readonly cartLink: Locator;

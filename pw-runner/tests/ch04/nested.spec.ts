@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 test.describe('login page', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/login');

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 test('copy and paste', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/playground/keyboard');

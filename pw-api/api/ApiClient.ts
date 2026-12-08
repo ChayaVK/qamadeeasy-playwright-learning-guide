@@ -1,5 +1,6 @@
 import { APIRequestContext, expect } from '@playwright/test';
 import type { Product, ProductPage } from './types';
+
 export class ApiClient {
   private token?: string;
 

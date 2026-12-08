@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 test('two customers, two separate contexts', async ({ browser }) => {
   const asha = await browser.newContext();        // like one incognito window
   const ravi = await browser.newContext();        // a second, completely separate one

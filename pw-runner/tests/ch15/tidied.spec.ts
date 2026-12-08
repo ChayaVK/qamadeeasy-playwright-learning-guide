@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 test('customer can log in from the home page', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Log in' }).click();

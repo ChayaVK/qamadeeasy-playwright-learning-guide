@@ -1,4 +1,5 @@
 import { test, expect } from '../../fixtures';
+
 test.beforeEach(async ({ customerApi }) => {
   await customerApi.emptyCart(); // fast, reliable starting point
 });

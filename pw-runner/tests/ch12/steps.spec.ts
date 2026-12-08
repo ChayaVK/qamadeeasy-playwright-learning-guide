@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 test('steps with names, and a value from a step', async ({ page }) => {
   await test.step('open the shop', async () => {
     await page.goto('/');

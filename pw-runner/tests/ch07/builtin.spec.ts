@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 test('the built-in fixtures', async ({ page, context, browser, browserName, request, baseURL }, testInfo) => {
   console.log('browserName:', browserName);
   console.log('baseURL:', baseURL);
@@ -8,6 +9,7 @@ test('the built-in fixtures', async ({ page, context, browser, browserName, requ
   console.log('API health:', (await health.json()).status);
   console.log('test title:', testInfo.title, '| project:', testInfo.project.name);
 });
+
 test.describe('in German', () => {
   test.use({ locale: 'de-DE' });                // change a built-in option for this group
   test('prices use German format', async ({ page }) => {

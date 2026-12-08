@@ -2,11 +2,14 @@ import { test, expect } from '@playwright/test';
 
 test('checking a JSON body', async ({ request }) => {
   const body = await (await request.get('/api/products/1')).json();
+
   expect(body.id).toBe(1);
   expect(body.specs).toEqual({ Display: '6.5 inch', Storage: '128 GB', Camera: '50 MP', Battery: '5000 mAh' });
+
   expect(body).toMatchObject({ name: 'Nova X1 Phone', category: 'Phones', price: 24999 });
   expect(body).toHaveProperty('specs.Camera', '50 MP');
   expect(body).toHaveProperty('createdAt');
+
   expect(body).toEqual(expect.objectContaining({
     id: expect.any(Number),
     name: expect.any(String),

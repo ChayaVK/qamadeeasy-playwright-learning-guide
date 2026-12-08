@@ -4,6 +4,7 @@ import { ProductsPage } from '../pages/ProductsPage';
 import { ProductPage } from '../pages/ProductPage';
 import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
+
 type Pages = {
   loginPage: LoginPage;
   productsPage: ProductsPage;

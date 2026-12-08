@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 test('a long journey gets more time', async ({ page }) => {
   test.setTimeout(60_000);                      // this test only: 60 seconds
   await page.goto('/playground/dynamic');

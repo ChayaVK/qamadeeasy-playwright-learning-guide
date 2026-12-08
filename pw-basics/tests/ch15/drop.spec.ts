@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 test('drop a file onto a drop area', async ({ page }) => {
   await page.goto('/playground/upload');
   await page.getByTestId('drop-area').drop({

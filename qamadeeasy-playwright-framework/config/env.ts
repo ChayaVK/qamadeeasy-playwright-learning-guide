@@ -1,9 +1,11 @@
 import dotenv from 'dotenv';
 import path from 'path';
+
 export const envName = process.env.TEST_ENV ?? 'local'; // local, qa, staging…
 
 dotenv.config({ path: path.resolve('.env'), quiet: true }); // your own overrides (paths are from the project folder)
 dotenv.config({ path: path.resolve(`env/${envName}.env`), quiet: true }); // the environment's file
+
 function required(name: string): string {
   const value = process.env[name];
   if (!value) {
@@ -13,6 +15,7 @@ function required(name: string): string {
   }
   return value;
 }
+
 export const config = {
   envName,
   baseURL: required('BASE_URL'),

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 test.describe('cart page', () => {
   test.beforeAll(async () => {
     console.log('beforeAll  – once, before the first test in this group');

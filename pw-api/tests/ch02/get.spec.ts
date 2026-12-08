@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 test('GET one product', async ({ request }) => {
   const response = await request.get('/api/products/1');
 
@@ -10,11 +11,13 @@ test('GET one product', async ({ request }) => {
   expect(response.status()).toBe(200);
   expect(body.name).toBe('Nova X1 Phone');
 });
+
 test('toBeOK and ok()', async ({ request }) => {
   const response = await request.get('/api/health');
   await expect(response).toBeOK();               // any status from 200 to 299
   console.log('ok():', response.ok(), '| text():', await response.text());
 });
+
 test('GET with query parameters', async ({ request }) => {
   const response = await request.get('/api/products', {
     params: { category: 'Audio', sort: 'price-asc', limit: 3 },

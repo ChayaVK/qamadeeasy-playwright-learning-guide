@@ -1,4 +1,5 @@
 name: Nightly regression
+
 on:
   schedule:
     - cron: '30 20 * * *'          # every day at 20:30 UTC = 02:00 in India
@@ -8,8 +9,6 @@ on:
         description: 'Only tests whose title matches (e.g. @smoke). Empty = all.'
         required: false
         default: ''
-  push:   # TEMP-ONLY
-    branches: [main]
 
 permissions:
   contents: read
@@ -48,6 +47,7 @@ jobs:
           name: blob-${{ matrix.project }}-${{ strategy.job-index }}
           path: qamadeeasy-playwright-framework/blob-report
           retention-days: 1
+
   report:
     needs: test
     if: ${{ !cancelled() }}

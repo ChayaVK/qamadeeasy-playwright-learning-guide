@@ -1,5 +1,6 @@
 import { test, expect } from '../../fixtures';
 import { log } from '../../utils/logger';
+
 test(
   'a customer places an order and it is saved',
   { tag: ['@smoke', '@checkout'] },

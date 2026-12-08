@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 test.use({
   locale: 'de-DE',                   // German language and number format
   timezoneId: 'Europe/Berlin',

@@ -1,4 +1,5 @@
 import { test } from '@playwright/test';
+
 type Level = 'info' | 'warn' | 'error';
 
 /** Prints a timestamped line, and keeps every line in the test's report as a "log" attachment. */

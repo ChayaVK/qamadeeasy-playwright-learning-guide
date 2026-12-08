@@ -1,5 +1,6 @@
 import ExcelJS from 'exceljs';
 import { readSheet, cellValue } from '../utils/excel';
+
 // Prints the results workbook, to check what the tests wrote.
 async function main() {
   const file = 'results/checkout-results.xlsx';

@@ -6,6 +6,7 @@ test('open pages and read them', async ({ page }) => {
   console.log('URL:', page.url());
   const html = await page.content();
   console.log('Mentions QAMadeEasy?', html.includes('QAMadeEasy'));
+
   await page.goto('/products');
   console.log('Now on:', await page.title());
   await page.goBack();                       // browser Back button
@@ -14,6 +15,7 @@ test('open pages and read them', async ({ page }) => {
   console.log('After forward:', await page.title());
   await page.reload();                       // browser Reload button
   console.log('After reload:', page.url());
+
   await expect(page).toHaveTitle('Products | QAMadeEasy Shop');
   await expect(page).toHaveURL('/products');          // baseURL is added for you
   await expect(page).toHaveURL(/products/);           // or match part of it

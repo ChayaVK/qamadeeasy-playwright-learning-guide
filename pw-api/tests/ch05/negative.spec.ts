@@ -4,6 +4,7 @@ async function tokenFor(request: import('@playwright/test').APIRequestContext, e
   const r = await request.post('/api/auth/login', { data: { email, password } });
   return (await r.json()).token as string;
 }
+
 test('400: the server lists what is wrong', async ({ request }) => {
   const response = await request.post('/api/auth/register', { data: { name: 'A', email: 'not-an-email', password: 'short' } });
   expect(response.status()).toBe(400);
@@ -11,11 +12,13 @@ test('400: the server lists what is wrong', async ({ request }) => {
   console.log(body);
   expect(body.errors).toHaveProperty('email', 'Enter a valid email address');
 });
+
 test('401: no token', async ({ request }) => {
   const response = await request.get('/api/cart');
   expect(response.status()).toBe(401);
   expect((await response.json()).error).toBe('Unauthorized');
 });
+
 test('403: a customer may not add products', async ({ request }) => {
   const token = await tokenFor(request, 'customer@qamadeeasy.shop', 'Customer@123');
   const response = await request.post('/api/products', {
@@ -24,11 +27,13 @@ test('403: a customer may not add products', async ({ request }) => {
   });
   expect(response.status()).toBe(403);
 });
+
 test('404: no such product', async ({ request }) => {
   const response = await request.get('/api/products/999');
   expect(response.status()).toBe(404);
   expect(await response.json()).toEqual({ error: 'Not Found', message: 'No product with id 999' });
 });
+
 test('409: an out-of-stock product cannot go in the cart', async ({ request }) => {
   const token = await tokenFor(request, 'customer2@qamadeeasy.shop', 'Customer@123');
   const response = await request.post('/api/cart/items', {
@@ -38,6 +43,7 @@ test('409: an out-of-stock product cannot go in the cart', async ({ request }) =
   expect(response.status()).toBe(409);
   console.log((await response.json()).message);
 });
+
 const quantities = [
   { qty: 0, status: 400 },
   { qty: -1, status: 400 },

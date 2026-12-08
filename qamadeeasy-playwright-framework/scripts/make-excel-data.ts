@@ -1,4 +1,5 @@
 import ExcelJS from 'exceljs';
+
 // Builds data/checkout-data.xlsx. Testers normally edit the file in Excel; this script shows how it was made.
 async function main() {
   const workbook = new ExcelJS.Workbook();

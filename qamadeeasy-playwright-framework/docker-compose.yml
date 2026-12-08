@@ -4,9 +4,15 @@ services:
     build: ../qamadeeasy-shop
     networks:
       default:
-        aliases: [shop.test]   # a name with a dot: WebKit ignores saved cookies for one-word host names like "shop"
+        aliases: [shop.test] # a name with a dot: WebKit ignores saved cookies for one-word host names like "shop"
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://localhost:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
       interval: 2s
       retries: 30
 
@@ -17,7 +23,7 @@ services:
         condition: service_healthy
     environment:
       TEST_ENV: docker
-      CI: "true"
+      CI: 'true'
     volumes:
       - ./playwright-report:/tests/playwright-report
       - ./test-results:/tests/test-results

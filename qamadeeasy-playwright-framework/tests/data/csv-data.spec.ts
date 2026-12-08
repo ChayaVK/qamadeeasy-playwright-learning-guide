@@ -1,5 +1,6 @@
 import { test, expect } from '../../fixtures';
 import { readCsv, appendCsv } from '../../utils/csv';
+
 type Search = { term: string; expectedCount: string; firstResult: string };
 const searches = readCsv<Search>('data/searches.csv');
 

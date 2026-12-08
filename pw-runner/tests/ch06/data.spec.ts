@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 const searches = [
   { term: 'mouse', results: 1 },
   { term: 'phone', results: 8 },
@@ -15,6 +16,7 @@ for (const { term, results } of searches) {
     }
   });
 }
+
 const badLogins = [
   { why: 'a wrong password', email: 'customer@qamadeeasy.shop', password: 'nope', error: 'Email or password is incorrect' },
   { why: 'a locked account', email: 'locked@qamadeeasy.shop', password: 'Locked@123', error: 'locked' },

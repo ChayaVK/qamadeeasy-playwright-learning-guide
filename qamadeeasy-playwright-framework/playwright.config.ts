@@ -1,5 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 import { config } from './config/env';
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
@@ -8,6 +9,7 @@ export default defineConfig({
   workers: process.env.CI ? 2 : undefined,
   timeout: 30_000,
   expect: { timeout: 5_000 },
+
   reporter: [
     ['list'],
     ['html', { open: 'never' }],
@@ -33,6 +35,7 @@ export default defineConfig({
           reuseExistingServer: !process.env.CI,
         }
       : undefined,
+
   projects: [
     { name: 'setup', testMatch: /.*\.setup\.ts/ },
     {

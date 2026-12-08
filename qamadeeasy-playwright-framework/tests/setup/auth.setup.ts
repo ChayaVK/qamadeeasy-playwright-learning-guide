@@ -1,6 +1,7 @@
 import { test as setup, expect } from '@playwright/test';
 import fs from 'fs';
 import { config } from '../../config/env';
+
 // fullyParallel would run these at the same time; the reset must finish before the login
 setup.describe.configure({ mode: 'serial' });
 

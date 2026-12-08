@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 test('a customer can log in to the shop', async ({ page }) => {
   await page.goto('/login');                                          // open the login page
 

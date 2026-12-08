@@ -56,6 +56,7 @@ jobs:
           npm run check
           # visual baselines are made in the Playwright Docker image: docker.yml checks them
           npx playwright test --project=chromium --project=firefox --project=webkit --project=api --project=data --project=a11y
+          npm run test:bdd
 
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() && matrix.project != 'ts-basics' }}

@@ -9,6 +9,7 @@ const schema = JSON.parse(fs.readFileSync('schemas/product.schema.json', 'utf-8'
 const ajv = new Ajv({ allErrors: true });
 addFormats(ajv);
 const validate = ajv.compile(schema);
+
 test('every product matches the schema', { tag: '@api' }, async ({ request }) => {
   const page = await new ApiClient(request).products({ limit: 50 });
   for (const product of page.items) {

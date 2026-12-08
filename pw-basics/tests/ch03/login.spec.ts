@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 test('customer logs in and sees the products page', async ({ page }) => {
   await page.goto('/login');
   await page.getByLabel('Email').fill('customer@qamadeeasy.shop');
@@ -8,6 +9,7 @@ test('customer logs in and sees the products page', async ({ page }) => {
   await expect(page).toHaveURL(/\/products/);
   await expect(page.getByText('Hi, Asha')).toBeVisible();
 });
+
 test('a locked account sees an error message', async ({ page }) => {
   await page.goto('/login');
   await page.getByLabel('Email').fill('locked@qamadeeasy.shop');

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 test('home page loads', { tag: '@smoke' }, async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle(/QAMadeEasy Shop/);
@@ -13,6 +14,7 @@ test('sort by price, low to high', { tag: '@regression' }, async ({ page }) => {
   await page.goto('/products?sort=price-asc');
   await expect(page.getByTestId('product-card').first()).toBeVisible();
 });
+
 test('known bug: coupon box accepts spaces', {
   annotation: { type: 'issue', description: 'https://jira.example.com/browse/SHOP-142' },
 }, async ({ page }) => {

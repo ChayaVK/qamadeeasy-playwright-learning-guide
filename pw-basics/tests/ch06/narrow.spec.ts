@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 test.beforeEach(async ({ page }) => {
   await page.goto('/playground/locators');      // runs before EVERY test in this file
 });

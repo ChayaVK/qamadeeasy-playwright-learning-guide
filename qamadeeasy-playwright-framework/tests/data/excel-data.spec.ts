@@ -1,6 +1,7 @@
 import { test, expect } from '../../fixtures';
 import { readSheet, writeResults, saveResult, loadResults } from '../../utils/excel';
 import { log } from '../../utils/logger';
+
 interface OrderRow {
   ID: string;
   Product: string;
@@ -13,16 +14,19 @@ interface OrderRow {
   Run: 'Yes' | 'No';
   'Added on': Date;
 }
+
 const DATA = 'data/checkout-data.xlsx';
 const rows = await readSheet<OrderRow>(DATA, 'Orders');
 const RESULTS = 'results/checkout-results.jsonl'; // emptied by the setup project before each run
 
 test.describe.configure({ mode: 'default' }); // run the rows in order, in one worker
+
 test.afterAll(async () => {
   const results = loadResults(RESULTS); // every row so far, even from an earlier worker
   await writeResults(DATA, 'results/checkout-results.xlsx', 'Orders', results);
   console.log(`Results written to results/checkout-results.xlsx (${results.length} rows run)`);
 });
+
 for (const row of rows) {
   test(`${row.ID}: ${row.Qty} × ${row.Product}${row.Coupon ? ' with ' + row.Coupon : ''}`, async ({
     customerApi,

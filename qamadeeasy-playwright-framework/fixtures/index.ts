@@ -3,6 +3,7 @@ import { test as pageTest } from './pages';
 import { test as accountTest } from './accounts';
 import { attachLog } from '../utils/logger';
 import { rupees } from '../utils/money';
+
 export const test = mergeTests(pageTest, accountTest).extend<{ logAttacher: void }>({
   logAttacher: [
     async ({}, use) => {
@@ -12,6 +13,7 @@ export const test = mergeTests(pageTest, accountTest).extend<{ logAttacher: void
     { auto: true },
   ],
 });
+
 export const expect = baseExpect.extend({
   async toShowRupees(locator: Locator, expected: number, options?: { timeout?: number }) {
     let actual = -1;

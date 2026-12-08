@@ -3,7 +3,18 @@ import tseslint from 'typescript-eslint';
 import playwright from 'eslint-plugin-playwright';
 
 export default tseslint.config(
-  { ignores: ['node_modules', 'playwright-report', 'test-results', 'allure-report', 'allure-results', 'results'] },
+  {
+    ignores: [
+      'node_modules',
+      'playwright-report',
+      'test-results',
+      'allure-report',
+      'allure-results',
+      'results',
+      '.features-gen', // Part 7: tests generated from feature files
+      'cucumber-report', // Part 7: Cucumber reports
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

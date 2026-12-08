@@ -1,9 +1,11 @@
 name: Playwright tests
+
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -42,6 +44,7 @@ jobs:
           name: playwright-report
           path: qamadeeasy-playwright-framework/playwright-report/
           retention-days: 14
+
       - name: Build the Allure report
         if: ${{ !cancelled() }}
         run: npx allure generate allure-results -o allure-report

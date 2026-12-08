@@ -3,6 +3,7 @@ console.log(browsers[0], browsers.length);
 browsers.push('msedge');                    // add at the end
 console.log(browsers);
 console.log('Has webkit?', browsers.includes('webkit'), '| index of firefox:', browsers.indexOf('firefox'));
+
 const prices = [24999, 6999, 1499];
 for (let i = 0; i < prices.length; i++) {        // the classic counting loop
   console.log(`Item ${i + 1}: ₹${prices[i]}`);
@@ -15,6 +16,7 @@ while (page <= 3) {                               // repeat while the condition 
   console.log('Reading page', page);
   page++;
 }
+
 const results = [
   { name: 'Asha', passed: 24, failed: 0 },
   { name: 'Ravi', passed: 18, failed: 2 },
@@ -27,10 +29,12 @@ const anyFailed = results.some((r) => r.failed > 0);            // at least one?
 const allRan = results.every((r) => r.passed > 0);              // every one?
 const totalPassed = results.reduce((sum, r) => sum + r.passed, 0);   // add them up
 console.log(names, withFailures.length, ravi?.passed, anyFailed, allRan, totalPassed);
+
 const passedCounts = [24, 9, 18, 120];
 console.log('sort():', [...passedCounts].sort());                       // compares as text!
 console.log('numbers:', [...passedCounts].sort((a, b) => a - b));      // smallest first
 console.log('largest first:', [...passedCounts].sort((a, b) => b - a));
+
 const more = [...browsers, 'chrome'];                        // copy and add
 const [first, second] = browsers;                            // take the first two
 console.log(more.length, first, second, browsers.join(' | '));

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+
 test('the product list answers within 500 ms', async ({ request }) => {
   const start = Date.now();
   const response = await request.get('/api/products');
@@ -7,6 +8,7 @@ test('the product list answers within 500 ms', async ({ request }) => {
   await expect(response).toBeOK();
   expect(ms).toBeLessThan(500);
 });
+
 test('response headers', async ({ request }) => {
   const response = await request.get('/api/products/1');
   const headers = response.headers();
@@ -14,6 +16,7 @@ test('response headers', async ({ request }) => {
   expect(headers['cache-control']).toBe('no-store');
   console.log('Headers sent:', Object.keys(headers).join(', '));
 });
+
 test('paging adds up: every phone exactly once', async ({ request }) => {
   const first = await (await request.get('/api/products', { params: { category: 'Phones', limit: 3 } })).json();
   const ids: number[] = [];

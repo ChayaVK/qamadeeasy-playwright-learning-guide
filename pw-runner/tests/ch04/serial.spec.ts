@@ -1,4 +1,5 @@
 import { test, expect, Page } from '@playwright/test';
+
 test.describe.configure({ mode: 'serial' });     // in order, one at a time; stop at the first failure
 
 let page: Page;                                  // shared by the tests below

@@ -1,0 +1,55 @@
+// Jenkins pipeline for the framework (Declarative Pipeline syntax).
+// Put this file at the root of the repository, next to the two folders.
+pipeline {
+  agent {
+    docker {
+      image 'mcr.microsoft.com/playwright:v1.65.2-noble'   // same version as package.json
+      args '--ipc=host'
+    }
+  }
+
+  triggers {
+    cron('H 2 * * 1-5')          // around 02:00, Monday to Friday, in the Jenkins server's time zone
+  }
+
+  environment {
+    CI = 'true'
+    HOME = "${env.WORKSPACE}"    // npm and the browsers need a writable home folder
+    // For a QA server: TEST_ENV = 'qa' and ADMIN_PASSWORD = credentials('shop-admin-password')
+  }
+
+  options {
+    timeout(time: 30, unit: 'MINUTES')
+  }
+
+  stages {
+    stage('Install') {
+      steps {
+        dir('qamadeeasy-playwright-framework') {
+          sh 'npm ci'
+        }
+      }
+    }
+    stage('Check') {
+      steps {
+        dir('qamadeeasy-playwright-framework') {
+          sh 'npm run check'
+        }
+      }
+    }
+    stage('Test') {
+      steps {
+        dir('qamadeeasy-playwright-framework') {
+          sh 'npx playwright test --project=chromium --project=firefox --project=webkit --project=api'
+        }
+      }
+    }
+  }
+
+  post {
+    always {
+      junit 'qamadeeasy-playwright-framework/results/junit.xml'
+      archiveArtifacts artifacts: 'qamadeeasy-playwright-framework/playwright-report/**', allowEmptyArchive: true
+    }
+  }
+}

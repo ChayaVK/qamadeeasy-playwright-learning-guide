@@ -1,0 +1,43 @@
+name: BDD scenarios
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  bdd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: qamadeeasy-playwright-framework
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: qamadeeasy-playwright-framework/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      - name: Generate the tests from the feature files, then run them
+        run: npm run test:bdd
+
+      - name: Upload the Cucumber report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: cucumber-report
+          path: qamadeeasy-playwright-framework/cucumber-report/
+          retention-days: 14
+
+      - name: Upload the Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: bdd-playwright-report
+          path: qamadeeasy-playwright-framework/playwright-report/
+          retention-days: 14

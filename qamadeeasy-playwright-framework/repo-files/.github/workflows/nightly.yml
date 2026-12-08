@@ -1,0 +1,83 @@
+name: Nightly regression
+
+on:
+  schedule:
+    - cron: '30 20 * * *'          # every day at 20:30 UTC = 02:00 in India
+  workflow_dispatch:                 # a "Run workflow" button on GitHub
+    inputs:
+      grep:
+        description: 'Only tests whose title matches (e.g. @smoke). Empty = all.'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+  checks: write          # lets the test-reporter step add its summary
+
+defaults:
+  run:
+    working-directory: qamadeeasy-playwright-framework
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, firefox, webkit]
+        shard: [1/2, 2/2]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: qamadeeasy-playwright-framework/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.project }}
+      - name: Run ${{ matrix.project }}, shard ${{ matrix.shard }}
+        run: npx playwright test --project=${{ matrix.project }} --shard=${{ matrix.shard }} --grep="${{ github.event.inputs.grep }}" --reporter=blob
+        env:
+          PLAYWRIGHT_BLOB_OUTPUT_NAME: report-${{ matrix.project }}-${{ strategy.job-index }}.zip   # a different name per job
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: blob-${{ matrix.project }}-${{ strategy.job-index }}
+          path: qamadeeasy-playwright-framework/blob-report
+          retention-days: 1
+
+  report:
+    needs: test
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: qamadeeasy-playwright-framework/package-lock.json
+      - run: npm ci
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: blob-*
+          path: qamadeeasy-playwright-framework/all-blob-reports
+          merge-multiple: true
+      - name: Merge into one HTML report and JUnit file
+        run: npx playwright merge-reports --reporter=html,junit ./all-blob-reports
+        env:
+          PLAYWRIGHT_JUNIT_OUTPUT_NAME: results/junit.xml
+      - uses: actions/upload-artifact@v5
+        with:
+          name: nightly-report
+          path: qamadeeasy-playwright-framework/playwright-report
+          retention-days: 14
+      - name: Test summary on the run page
+        if: ${{ !cancelled() }}
+        uses: dorny/test-reporter@v2
+        with:
+          name: Nightly results
+          path: qamadeeasy-playwright-framework/results/junit.xml
+          reporter: java-junit

@@ -58,17 +58,18 @@ The Cucumber HTML report is written to `cucumber-report/index.html`.
 
 ## Folders
 
-| Folder                  | What's in it                                                                     |
-| ----------------------- | -------------------------------------------------------------------------------- |
-| `pages/`, `components/` | Page objects: one class per page, plus the shared header                         |
-| `fixtures/`             | Page-object fixtures, one logged-in customer per worker, and the custom `expect` |
-| `api/`                  | The API client and response types                                                |
-| `config/`, `env/`       | Settings per environment (`TEST_ENV=local` by default)                           |
-| `data/`                 | Test data: JSON, CSV and Excel                                                   |
-| `utils/`                | Helpers: Excel and CSV reading/writing, logger, data factory, step decorator     |
-| `tests/`                | `setup`, `ui`, `api`, `data`, `visual`, `a11y`                                   |
-| `features/`, `steps/`   | BDD scenarios and their step definitions (Part 7)                                |
-| `results/`              | Files the tests write: CSV and Excel results, JUnit XML (not committed)          |
+| Folder                  | What's in it                                                                                                   |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `pages/`, `components/` | Page objects: one class per page, plus the shared header                                                       |
+| `fixtures/`             | Page-object fixtures, one logged-in customer per worker, and the custom `expect`                               |
+| `api/`                  | The API client and response types                                                                              |
+| `config/`, `env/`       | Settings per environment (`TEST_ENV=local` by default)                                                         |
+| `data/`                 | Test data: JSON, CSV and Excel                                                                                 |
+| `utils/`                | Helpers: Excel and CSV reading/writing, logger, data factory, step decorator                                   |
+| `tests/`                | `setup`, `ui`, `api`, `data`, `visual`, `a11y`                                                                 |
+| `features/`, `steps/`   | BDD scenarios and their step definitions (Part 7)                                                              |
+| `repo-files/`           | Files for the top of your own repository: GitHub Actions workflows, Jenkins and Azure DevOps examples (Part 6) |
+| `results/`              | Files the tests write: CSV and Excel results, JUnit XML (not committed)                                        |
 
 ## Environments
 

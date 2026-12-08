@@ -11,6 +11,10 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Give the checkout a branch Jenkins can see
+        run: git branch -f main HEAD 2>/dev/null || git checkout -B main
       - uses: actions/setup-java@v5
         with:
           distribution: temurin

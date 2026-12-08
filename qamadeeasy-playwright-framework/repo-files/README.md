@@ -19,6 +19,6 @@ qa-framework
 | `.github/workflows/docker.yml` | 10: tests in containers |
 | `.github/workflows/snapshots.yml` | 10: update visual baselines |
 | `.github/workflows/bdd.yml` | Part 7, chapter 9: BDD scenarios |
-| `ci-examples/Jenkinsfile`, `ci-examples/azure-pipelines.yml` | 11: Jenkins and Azure DevOps (not run for the guide) |
+| `ci-examples/Jenkinsfile`, `ci-examples/azure-pipelines.yml` | 11: Jenkins (run for the guide) and Azure DevOps (not run) |
 
 In Windows File Explorer, turn on **View → Show → Hidden items** to see `.github`.

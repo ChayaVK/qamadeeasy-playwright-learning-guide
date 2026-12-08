@@ -2,8 +2,6 @@ name: Update visual baselines
 
 on:
   workflow_dispatch:      # run it by hand: Actions → Update visual baselines → Run workflow
-  push:                   # TEMP-ONLY
-    paths: ['.github/workflows/snapshots.yml']
 
 permissions:
   contents: write         # this workflow commits the new pictures

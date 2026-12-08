@@ -8,6 +8,13 @@ on:
         description: 'Only tests whose title matches (e.g. @smoke). Empty = all.'
         required: false
         default: ''
+  push:   # TEMP-ONLY
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+  checks: write          # lets the test-reporter step add its summary
 
 defaults:
   run:

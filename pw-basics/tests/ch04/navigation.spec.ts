@@ -13,8 +13,10 @@ test('open pages and read them', async ({ page }) => {
   await page.goto('/products');
   console.log('Now on:', await page.title());
   await page.goBack();                       // browser Back button
+  await expect(page).toHaveURL('/');         // back on the home page before the next step
   console.log('After back:', await page.title());
   await page.goForward();                    // browser Forward button
+  await expect(page).toHaveURL('/products');
   console.log('After forward:', await page.title());
   await page.reload();                       // browser Reload button
   console.log('After reload:', page.url());

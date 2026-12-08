@@ -1,5 +1,6 @@
 import { test, expect, request as playwrightRequest } from '@playwright/test';
 
+// #region token
 test('log in, then use the token', async ({ request }) => {
   const login = await request.post('/api/auth/login', {
     data: { email: 'customer@qamadeeasy.shop', password: 'Customer@123' },
@@ -12,7 +13,9 @@ test('log in, then use the token', async ({ request }) => {
   await expect(me).toBeOK();
   console.log('/api/auth/me says:', (await me.json()).email);
 });
+// #endregion
 
+// #region context
 test('a request context that always sends the token', async () => {
   const anon = await playwrightRequest.newContext({ baseURL: 'http://localhost:3000' });
   const { token } = await (await anon.post('/api/auth/login', {
@@ -30,7 +33,9 @@ test('a request context that always sends the token', async () => {
   await admin.dispose();                                     // close contexts you create
   await anon.dispose();
 });
+// #endregion
 
+// #region cookie
 test('the session cookie works too', async ({ request }) => {
   await request.post('/api/auth/login', { data: { email: 'customer2@qamadeeasy.shop', password: 'Customer@123' } });
   const me = await request.get('/api/auth/me');               // no header: the cookie is sent automatically
@@ -38,7 +43,9 @@ test('the session cookie works too', async ({ request }) => {
   const state = await request.storageState();
   console.log('Cookies held:', state.cookies.map((c) => c.name));
 });
+// #endregion
 
+// #region roles
 const rules = [
   { method: 'GET', path: '/api/users', customer: 403, admin: 200 },
   { method: 'GET', path: '/api/orders', customer: 200, admin: 200 },
@@ -62,3 +69,4 @@ for (const role of ['customer', 'admin'] as const) {
     }
   });
 }
+// #endregion

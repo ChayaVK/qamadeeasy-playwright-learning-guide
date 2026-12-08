@@ -1,6 +1,7 @@
 import { expect } from '../fixtures';
 import { Given, When, Then } from './fixtures';
 
+// #region login
 Given('I am on the login page', async ({ loginPage }) => {
   await loginPage.open();
 });
@@ -28,3 +29,4 @@ Then('I see the error {string}', async ({ loginPage }, message: string) => {
 Then('I am still on the login page', async ({ page }) => {
   await expect(page).toHaveURL(/\/login/);
 });
+// #endregion

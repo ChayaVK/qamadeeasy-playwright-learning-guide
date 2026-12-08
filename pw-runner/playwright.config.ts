@@ -1,23 +1,33 @@
 import { defineConfig, devices } from '@playwright/test';
 import type { ShopOptions } from './fixtures/shop';
 
+// #region config
 export default defineConfig<ShopOptions>({
+  // #region where
   testDir: './tests',                 // where the test files are
   outputDir: './test-results',        // where screenshots, videos and traces go
+  // #endregion
 
+  // #region time
   timeout: 30_000,                    // one test may take up to 30 seconds
   expect: { timeout: 5_000 },         // each expect retries for up to 5 seconds
+  // #endregion
 
+  // #region runs
   fullyParallel: true,                // tests in the same file may run at the same time
   forbidOnly: !!process.env.CI,       // on CI, fail if someone left test.only in the code
   retries: process.env.CI ? 2 : 0,    // retry failed tests twice on CI, never locally
   workers: process.env.CI ? 2 : undefined,   // undefined = half your CPU cores
+  // #endregion
 
+  // #region reporter
   reporter: [
     ['list'],                                   // one line per test in the terminal
     ['html', { open: 'never' }],                // the HTML report in playwright-report/
   ],
+  // #endregion
 
+  // #region use
   use: {
     baseURL: 'http://localhost:3000',
     testIdAttribute: 'data-testid',   // what getByTestId looks for (this is the default)
@@ -27,7 +37,9 @@ export default defineConfig<ShopOptions>({
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
   },
+  // #endregion
 
+  // #region webserver
   webServer: {
     command: 'npm start',                         // how to start the shop
     cwd: '../qamadeeasy-shop',                    // the shop's folder, next to this project
@@ -36,7 +48,9 @@ export default defineConfig<ShopOptions>({
     stdout: 'pipe',                               // show the shop's messages in the terminal
     timeout: 60_000,
   },
+  // #endregion
 
+  // #region projects
   projects: [
     { name: 'setup', testMatch: /global\.setup\.ts/ },
     {
@@ -65,4 +79,6 @@ export default defineConfig<ShopOptions>({
       dependencies: ['setup'],
     },
   ],
+  // #endregion
 });
+// #endregion

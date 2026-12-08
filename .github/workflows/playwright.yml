@@ -1,11 +1,15 @@
+# #region whole
 name: Playwright tests
 
+# #region on
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+# #endregion
 
+# #region job
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -45,6 +49,7 @@ jobs:
           path: qamadeeasy-playwright-framework/playwright-report/
           retention-days: 14
 
+      # #region allure
       - name: Build the Allure report
         if: ${{ !cancelled() }}
         run: npx allure generate allure-results -o allure-report
@@ -60,3 +65,6 @@ jobs:
       - name: Write a summary on the run page
         if: ${{ !cancelled() }}
         run: npx tsx scripts/ci-summary.ts >> "$GITHUB_STEP_SUMMARY"
+      # #endregion
+# #endregion
+# #endregion

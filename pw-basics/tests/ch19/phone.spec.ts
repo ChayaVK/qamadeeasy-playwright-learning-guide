@@ -1,5 +1,6 @@
 import { test, expect, devices } from '@playwright/test';
 
+// #region phone
 test.use({ ...devices['Pixel 7'] });       // the screen, touch and user agent of a Pixel 7 phone
 
 test('the shop on a phone', async ({ page }) => {
@@ -9,3 +10,4 @@ test('the shop on a phone', async ({ page }) => {
   console.log('Touch screen:', await info.getByRole('row', { name: /Touch/ }).getByRole('cell').textContent());
   await expect(info.getByRole('row', { name: /User agent/ })).toContainText('Android');
 });
+// #endregion

@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 
+// #region recorded
 test('test', async ({ page }) => {
   await page.goto('http://localhost:3000/');
   await page.getByRole('link', { name: 'Log in' }).click();
@@ -10,3 +11,4 @@ test('test', async ({ page }) => {
   await page.getByRole('button', { name: 'Log in' }).click();
   await expect(page.getByTestId('user-menu')).toContainText('Hi, Asha');
 });
+// #endregion

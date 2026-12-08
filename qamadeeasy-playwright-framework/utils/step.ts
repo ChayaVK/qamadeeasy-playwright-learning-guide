@@ -1,5 +1,6 @@
 import { test } from '@playwright/test';
 
+// #region step
 /** Shows a page-object method as a named step in reports and traces. */
 export function step(title?: string) {
   return function <This, Args extends unknown[], Return>(
@@ -12,3 +13,4 @@ export function step(title?: string) {
     };
   };
 }
+// #endregion

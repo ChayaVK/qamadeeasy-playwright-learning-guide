@@ -1,6 +1,9 @@
 import { test, expect } from '../../fixtures';
 import { readCsv, appendCsv } from '../../utils/csv';
 
+// #region csv
+test.describe.configure({ mode: 'default' }); // one worker writes the results file, so its header is written once
+
 type Search = { term: string; expectedCount: string; firstResult: string };
 const searches = readCsv<Search>('data/searches.csv');
 
@@ -21,3 +24,4 @@ for (const row of searches) {
     });
   });
 }
+// #endregion

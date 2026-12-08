@@ -1,3 +1,4 @@
+# #region all
 name: BDD scenarios
 
 on:
@@ -41,3 +42,4 @@ jobs:
           name: bdd-playwright-report
           path: qamadeeasy-playwright-framework/playwright-report/
           retention-days: 14
+# #endregion

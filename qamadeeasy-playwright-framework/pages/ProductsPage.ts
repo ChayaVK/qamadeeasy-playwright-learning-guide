@@ -2,6 +2,7 @@ import { Locator, Page } from '@playwright/test';
 import { Header } from '../components/Header';
 import { step } from '../utils/step';
 
+// #region products
 export class ProductsPage {
   readonly header: Header;
   readonly cards: Locator;
@@ -33,3 +34,4 @@ export class ProductsPage {
     await this.page.getByRole('link', { name, exact: true }).first().click();
   }
 }
+// #endregion

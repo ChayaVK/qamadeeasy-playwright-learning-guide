@@ -27,4 +27,5 @@ services:
     volumes:
       - ./playwright-report:/tests/playwright-report
       - ./test-results:/tests/test-results
+      - ./tests/visual:/tests/tests/visual # baselines made in the container land on your computer
     ipc: host

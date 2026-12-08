@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 
+// #region clip
 test('copy and paste', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/playground/keyboard');
@@ -11,3 +12,4 @@ test('copy and paste', async ({ page, context }) => {
   await expect(page.getByLabel('First')).toHaveValue('QA10');
   console.log('Clipboard holds:', await page.evaluate(() => navigator.clipboard.readText()));
 });
+// #endregion

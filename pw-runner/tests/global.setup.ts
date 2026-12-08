@@ -1,3 +1,4 @@
+// #region setup
 import { test as setup, expect } from '@playwright/test';
 
 setup('reset the shop to its starting data', async ({ request }) => {
@@ -5,3 +6,4 @@ setup('reset the shop to its starting data', async ({ request }) => {
   expect(response.ok()).toBeTruthy();
   console.log('Shop data reset before the tests');
 });
+// #endregion

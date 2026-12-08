@@ -16,10 +16,11 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run lint",
     "report": "playwright show-report",
-    "allure": "allure generate allure-results -o allure-report && allure open allure-report",
+    "allure": "allure generate allure-results -o allure-report --clean && allure open allure-report",
     "data:excel": "tsx scripts/make-excel-data.ts",
     "test:bdd": "bddgen -c playwright.bdd.config.ts && playwright test -c playwright.bdd.config.ts",
-    "bdd:steps": "bddgen export -c playwright.bdd.config.ts"
+    "bdd:steps": "bddgen export -c playwright.bdd.config.ts",
+    "clean": "node -e \"for (const d of ['allure-results', 'allure-report', 'results']) require('fs').rmSync(d, { recursive: true, force: true })\""
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

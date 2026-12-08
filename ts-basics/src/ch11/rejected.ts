@@ -1,3 +1,4 @@
+// #region reject
 function login(password: string): Promise<string> {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
@@ -13,3 +14,4 @@ try {
 } catch (error) {
   console.log('Login failed:', (error as Error).message);
 }
+// #endregion

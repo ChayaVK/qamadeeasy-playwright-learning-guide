@@ -1,5 +1,6 @@
 import { test, expect } from '../../fixtures';
 
+// #region cart
 test.beforeEach(async ({ customerApi }) => {
   await customerApi.emptyCart(); // fast, reliable starting point
 });
@@ -26,3 +27,4 @@ test('QA10 takes 10% off', { tag: '@cart' }, async ({ customerApi, cartPage }) =
   expect(discount).toBe(Math.round(subtotal * 0.1));
   expect(total).toBe(subtotal - discount);
 });
+// #endregion

@@ -3,6 +3,7 @@ import { expect } from '../fixtures';
 import { When, Then } from './fixtures';
 import type { Payment } from '../pages/CheckoutPage';
 
+// #region order
 When('I place the order, paying with {string}', async ({ checkoutPage, ctx }, payment: Payment) => {
   await checkoutPage.open();
   ctx.orderId = await checkoutPage.placeOrder(payment); // remember it for the next steps
@@ -20,7 +21,9 @@ Then(
     expect(order.payment).toBe(payment);
   },
 );
+// #endregion
 
+// #region address
 When('I open the checkout page', async ({ checkoutPage }) => {
   await checkoutPage.open();
 });
@@ -41,3 +44,4 @@ Then('I see these errors:', async ({ checkoutPage }, table: DataTable) => {
     await expect(checkoutPage.errorFor(field)).toHaveText(message);
   }
 });
+// #endregion

@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
 
+// #region factory
 export interface NewCustomer {
   name: string;
   email: string;
@@ -17,3 +18,4 @@ export function newCustomer(overrides: Partial<NewCustomer> = {}): NewCustomer {
     ...overrides,
   };
 }
+// #endregion

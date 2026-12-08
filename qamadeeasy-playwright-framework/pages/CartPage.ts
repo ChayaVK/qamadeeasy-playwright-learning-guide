@@ -3,6 +3,7 @@ import { Header } from '../components/Header';
 import { step } from '../utils/step';
 import { rupees } from '../utils/money';
 
+// #region cart
 export class CartPage {
   readonly header: Header;
   readonly rows: Locator;
@@ -52,3 +53,4 @@ export class CartPage {
     };
   }
 }
+// #endregion

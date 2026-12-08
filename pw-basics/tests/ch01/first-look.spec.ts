@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 
+// #region first
 test('a customer can log in to the shop', async ({ page }) => {
   await page.goto('/login');                                          // open the login page
 
@@ -10,3 +11,4 @@ test('a customer can log in to the shop', async ({ page }) => {
   await expect(page).toHaveTitle('Products | QAMadeEasy Shop');       // check: waits until it's true
   await expect(page.getByText('Hi, Asha')).toBeVisible();
 });
+// #endregion

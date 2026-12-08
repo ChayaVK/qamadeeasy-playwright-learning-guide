@@ -5,6 +5,7 @@ function save(item: string): Promise<void> {
   }, 200));
 }
 
+// #region forgot
 async function withoutAwait() {
   save('cart');                              // no await: the promise "floats"
   console.log('done?');                       // runs before the save has finished
@@ -15,3 +16,4 @@ async function withAwait() {
 }
 await withoutAwait();
 await withAwait();
+// #endregion

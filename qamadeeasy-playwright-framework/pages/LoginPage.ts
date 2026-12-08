@@ -2,6 +2,7 @@ import { Locator, Page } from '@playwright/test';
 import { Header } from '../components/Header';
 import { step } from '../utils/step';
 
+// #region login
 export class LoginPage {
   readonly header: Header;
   readonly email: Locator;
@@ -29,3 +30,4 @@ export class LoginPage {
     await this.loginButton.click();
   }
 }
+// #endregion

@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 
+// #region drop
 test('drop a file onto a drop area', async ({ page }) => {
   await page.goto('/playground/upload');
   await page.getByTestId('drop-area').drop({
@@ -7,3 +8,4 @@ test('drop a file onto a drop area', async ({ page }) => {
   });
   await expect(page.getByTestId('uploaded-file')).toHaveText('dropped.txt (8 bytes)');
 });
+// #endregion

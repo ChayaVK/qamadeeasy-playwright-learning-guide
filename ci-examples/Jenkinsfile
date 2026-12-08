@@ -1,3 +1,4 @@
+// #region all
 // Jenkins pipeline for the framework (Declarative Pipeline syntax).
 // Put this file at the root of the repository, next to the two folders.
 pipeline {
@@ -53,3 +54,4 @@ pipeline {
     }
   }
 }
+// #endregion

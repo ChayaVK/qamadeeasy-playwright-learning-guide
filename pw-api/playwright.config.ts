@@ -1,5 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
+// #region config
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
@@ -19,3 +20,4 @@ export default defineConfig({
     { name: 'api', dependencies: ['setup'] },
   ],
 });
+// #endregion

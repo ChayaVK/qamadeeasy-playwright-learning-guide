@@ -1,7 +1,7 @@
+// #region use
 import { test, expect } from '../../fixtures/shop';
 
 test.describe.configure({ mode: 'default' });    // these tests share one cart: run them in order
-test.use({ shopper: { email: 'customer@qamadeeasy.shop', password: 'Customer@123', firstName: 'Asha' } });
 
 test('the cart starts empty and a logged-in page is ready', async ({ loggedInPage, shopper, runId }) => {
   console.log(`${shopper.firstName} is logged in (${runId})`);
@@ -14,7 +14,9 @@ test('add one item to the cart', async ({ loggedInPage }) => {
   await loggedInPage.getByRole('button', { name: 'Add to cart' }).click();
   await expect(loggedInPage.getByTestId('cart-count')).toHaveText('1');
 });
+// #endregion
 
+// #region override
 test.describe('as Ravi', () => {
   test.use({ shopper: { email: 'customer2@qamadeeasy.shop', password: 'Customer@123', firstName: 'Ravi' } });
   test('Ravi has his own cart', async ({ loggedInPage }) => {
@@ -22,3 +24,4 @@ test.describe('as Ravi', () => {
     await expect(loggedInPage.getByTestId('empty-cart')).toBeVisible();
   });
 });
+// #endregion

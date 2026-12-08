@@ -2,6 +2,7 @@ import { DataTable } from 'playwright-bdd';
 import { expect } from '../fixtures';
 import { Given, When, Then } from './fixtures';
 
+// #region given
 Given('my cart is empty', async ({ customerApi }) => {
   await customerApi.emptyCart();
 });
@@ -10,7 +11,9 @@ Given('my cart has {int} × {string}', async ({ customerApi }, qty: number, prod
   const { id } = await customerApi.productByName(product);
   await customerApi.addToCart(id, qty);
 });
+// #endregion
 
+// #region table
 Given('my cart has these products:', async ({ customerApi }, table: DataTable) => {
   for (const row of table.hashes()) {
     // row = { product: 'Pulse Buds Pro', qty: '1' }
@@ -18,7 +21,9 @@ Given('my cart has these products:', async ({ customerApi }, table: DataTable) =
     await customerApi.addToCart(id, Number(row.qty));
   }
 });
+// #endregion
 
+// #region coupon
 When('I apply the coupon {string}', async ({ cartPage }, code: string) => {
   await cartPage.open();
   await cartPage.applyCoupon(code);
@@ -38,3 +43,4 @@ Then('the total is ₹{int}', async ({ cartPage }, expected: number) => {
   const { total } = await cartPage.totals();
   expect(total).toBe(expected);
 });
+// #endregion

@@ -1,5 +1,7 @@
+# #region whole
 name: Nightly regression
 
+# #region on
 on:
   schedule:
     - cron: '30 20 * * *'          # every day at 20:30 UTC = 02:00 in India
@@ -9,6 +11,7 @@ on:
         description: 'Only tests whose title matches (e.g. @smoke). Empty = all.'
         required: false
         default: ''
+# #endregion
 
 permissions:
   contents: read
@@ -20,6 +23,7 @@ defaults:
     working-directory: qamadeeasy-playwright-framework
 
 jobs:
+  # #region matrix
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -47,7 +51,9 @@ jobs:
           name: blob-${{ matrix.project }}-${{ strategy.job-index }}
           path: qamadeeasy-playwright-framework/blob-report
           retention-days: 1
+  # #endregion
 
+  # #region merge
   report:
     needs: test
     if: ${{ !cancelled() }}
@@ -81,3 +87,5 @@ jobs:
           name: Nightly results
           path: qamadeeasy-playwright-framework/results/junit.xml
           reporter: java-junit
+  # #endregion
+# #endregion

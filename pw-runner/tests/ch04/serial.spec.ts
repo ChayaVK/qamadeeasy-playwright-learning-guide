@@ -1,5 +1,6 @@
 import { test, expect, Page } from '@playwright/test';
 
+// #region serial
 test.describe.configure({ mode: 'serial' });     // in order, one at a time; stop at the first failure
 
 let page: Page;                                  // shared by the tests below
@@ -23,3 +24,4 @@ test('step 2: still logged in on the orders page', async () => {
   await page.goto('/orders');
   await expect(page.getByRole('heading', { name: 'My orders' })).toBeVisible();
 });
+// #endregion

@@ -2,6 +2,7 @@ import { test as base, expect } from '@playwright/test';
 import { ApiClient } from './ApiClient';
 import type { Product } from './types';
 
+// #region fixtures
 type ApiFixtures = {
   adminApi: ApiClient;
   tempProduct: Product;                      // a product made for one test, deleted afterwards
@@ -25,3 +26,4 @@ export const test = base.extend<ApiFixtures>({
 });
 
 export { expect };
+// #endregion

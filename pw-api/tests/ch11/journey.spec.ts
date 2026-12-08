@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { ApiClient } from '../../api/ApiClient';
 
+// #region journey
 test('a customer buys through the API, from login to invoice', async ({ request }) => {
   const api = new ApiClient(request);
   await api.login('kabir.bose@example.com', 'Customer@123');
@@ -20,3 +21,4 @@ test('a customer buys through the API, from login to invoice', async ({ request 
   expect((await invoice.body()).subarray(0, 4).toString()).toBe('%PDF');
   console.log('Invoice:', (await invoice.body()).length, 'bytes of PDF');
 });
+// #endregion

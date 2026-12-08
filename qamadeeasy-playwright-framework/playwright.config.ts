@@ -1,21 +1,24 @@
 import { defineConfig, devices } from '@playwright/test';
 import { config } from './config/env';
 
+// #region config
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 2 : undefined,
+  workers: process.env.CI ? 2 : 4, // never more than the 8 customers in the pool
   timeout: 30_000,
   expect: { timeout: 5_000 },
 
+  // #region reporters
   reporter: [
     ['list'],
     ['html', { open: 'never' }],
     ['junit', { outputFile: 'results/junit.xml' }],
     ['allure-playwright', { resultsDir: 'allure-results' }],
   ],
+  // #endregion
 
   use: {
     baseURL: config.baseURL,
@@ -36,6 +39,7 @@ export default defineConfig({
         }
       : undefined,
 
+  // #region projects
   projects: [
     { name: 'setup', testMatch: /.*\.setup\.ts/ },
     {
@@ -65,4 +69,6 @@ export default defineConfig({
     },
     { name: 'a11y', testDir: './tests/a11y', use: { ...devices['Desktop Chrome'] } },
   ],
+  // #endregion
 });
+// #endregion

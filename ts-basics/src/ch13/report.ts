@@ -1,3 +1,4 @@
+// #region report
 import fs from 'node:fs';
 
 interface Product {
@@ -28,3 +29,4 @@ console.log('Per category:  ', byCategory);
 if (outOfStock.length > 0) {
   console.log(`CHECK FAILED: ${outOfStock.length} product(s) out of stock`);
 }
+// #endregion

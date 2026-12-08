@@ -5,6 +5,7 @@ import { config } from '../config/env';
 import { CUSTOMER_POOL } from '../config/accounts';
 import { ApiClient } from '../api/ApiClient';
 
+// #region types
 type AccountFixtures = {
   customerApi: ApiClient; // the API, logged in as this worker's customer
 };
@@ -12,7 +13,9 @@ type AccountWorkerFixtures = {
   account: { email: string; password: string };
   workerStorageState: string; // a saved login for this worker's customer
 };
+// #endregion
 
+// #region worker
 export const test = base.extend<AccountFixtures, AccountWorkerFixtures>({
   account: [
     async ({}, use, workerInfo) => {
@@ -43,3 +46,4 @@ export const test = base.extend<AccountFixtures, AccountWorkerFixtures>({
     await use(api);
   },
 });
+// #endregion

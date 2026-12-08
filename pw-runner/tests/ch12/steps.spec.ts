@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 
+// #region steps
 test('steps with names, and a value from a step', async ({ page }) => {
   await test.step('open the shop', async () => {
     await page.goto('/');
@@ -14,3 +15,4 @@ test('steps with names, and a value from a step', async ({ page }) => {
     expect(count).toBeGreaterThan(0);
   }, { box: true });                // box: a failure points at this line, not inside the step
 });
+// #endregion

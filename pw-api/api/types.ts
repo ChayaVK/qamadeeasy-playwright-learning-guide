@@ -1,3 +1,4 @@
+// #region types
 export interface Product {
   id: number;
   name: string;
@@ -21,3 +22,4 @@ export interface ProductPage {
   total: number;
   pages: number;
 }
+// #endregion

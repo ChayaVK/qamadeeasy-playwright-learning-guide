@@ -1,3 +1,4 @@
+// #region config
 import { defineConfig, devices } from '@playwright/test';
 import { defineBddConfig, cucumberReporter } from 'playwright-bdd';
 import baseConfig from './playwright.config';
@@ -11,6 +12,7 @@ const testDir = defineBddConfig({
 export default defineConfig({
   ...baseConfig, // timeouts, retries, use, webServer: everything from the framework's config
 
+  // #region reporters
   reporter: [
     ['list'],
     ['html', { open: 'never' }],
@@ -18,9 +20,11 @@ export default defineConfig({
     cucumberReporter('html', { outputFile: 'cucumber-report/index.html' }),
     cucumberReporter('json', { outputFile: 'cucumber-report/report.json' }),
   ],
+  // #endregion
 
   projects: [
     { name: 'setup', testMatch: /.*\.setup\.ts/ },
     { name: 'bdd', testDir, use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
   ],
 });
+// #endregion

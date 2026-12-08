@@ -1,3 +1,4 @@
+# #region whole
 name: Tests in Docker
 
 on:
@@ -8,6 +9,7 @@ on:
     branches: [main]
 
 jobs:
+  # #region compose
   compose:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -21,7 +23,9 @@ jobs:
         with:
           name: docker-report
           path: qamadeeasy-playwright-framework/playwright-report/
+  # #endregion
 
+  # #region container
   container:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -38,3 +42,5 @@ jobs:
         run: npx playwright test --project=chromium --project=firefox --project=webkit --project=visual
         env:
           HOME: /root
+  # #endregion
+# #endregion

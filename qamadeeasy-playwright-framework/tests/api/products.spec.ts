@@ -10,6 +10,7 @@ const ajv = new Ajv({ allErrors: true });
 addFormats(ajv);
 const validate = ajv.compile(schema);
 
+// #region api
 test('every product matches the schema', { tag: '@api' }, async ({ request }) => {
   const page = await new ApiClient(request).products({ limit: 50 });
   for (const product of page.items) {
@@ -29,3 +30,4 @@ test('the admin can create and delete a product', { tag: '@api' }, async ({ requ
   expect(validate(product)).toBe(true);
   await admin.deleteProduct(product.id);
 });
+// #endregion

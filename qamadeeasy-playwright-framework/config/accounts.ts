@@ -1,3 +1,4 @@
+// #region pool
 // One customer per parallel worker, so tests never share a cart.
 export const CUSTOMER_POOL = [
   'aarav.sharma@example.com',
@@ -9,3 +10,4 @@ export const CUSTOMER_POOL = [
   'vikram.patel@example.com',
   'neha.shetty@example.com',
 ];
+// #endregion

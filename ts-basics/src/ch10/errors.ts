@@ -1,3 +1,4 @@
+// #region trycatch
 function parsePrice(text: string): number {
   const value = Number(text.replace(/[₹,]/g, ''));
   if (Number.isNaN(value)) {
@@ -15,3 +16,4 @@ for (const text of ['₹1,499', 'free']) {
     console.log('Checked', text);                  // runs either way
   }
 }
+// #endregion

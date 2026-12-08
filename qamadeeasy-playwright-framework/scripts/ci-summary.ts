@@ -1,3 +1,4 @@
+// #region summary
 // Reads results/junit.xml and prints a Markdown summary.
 // In GitHub Actions: npx tsx scripts/ci-summary.ts >> "$GITHUB_STEP_SUMMARY"
 import fs from 'node:fs';
@@ -20,3 +21,4 @@ console.log('| Passed | Failed | Skipped | Total |');
 console.log('| --- | --- | --- | --- |');
 console.log(`| ${passed} | ${failed} | ${skipped} | ${total} |\n`);
 if (failedNames.length) console.log(`### Failed tests\n\n${failedNames.join('\n')}`);
+// #endregion

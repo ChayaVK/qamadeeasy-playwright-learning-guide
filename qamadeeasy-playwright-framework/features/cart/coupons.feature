@@ -21,13 +21,13 @@ Feature: Coupons in the cart
     And the total is ₹<total>
 
     Examples: Coupons that work
-      | code       | product          | qty | message            | total |
-      | QA10       | Pulse Buds Pro   | 1   | QA10 applied       | 6299  |
-      | FLAT500    | Pulse Buds Pro   | 1   | FLAT500 applied    | 6499  |
-      | WELCOME100 | Zen Mini Speaker | 1   | WELCOME100 applied | 1899  |
+      | code       | product          | qty | total | message            |
+      | QA10       | Pulse Buds Pro   | 1   | 6299  | QA10 applied       |
+      | FLAT500    | Pulse Buds Pro   | 1   | 6499  | FLAT500 applied    |
+      | WELCOME100 | Zen Mini Speaker | 1   | 1899  | WELCOME100 applied |
 
     Examples: Coupons that are refused
-      | code      | product          | qty | message                                      | total |
-      | FLAT500   | Zen Mini Speaker | 1   | This coupon needs a cart of Rs. 4999 or more | 1999  |
-      | EXPIRED20 | Zen Mini Speaker | 1   | This coupon has expired                      | 1999  |
-      | SAVE99    | Zen Mini Speaker | 1   | Coupon code is not valid                     | 1999  |
+      | code      | product          | qty | total | message                                      |
+      | FLAT500   | Zen Mini Speaker | 1   | 1999  | This coupon needs a cart of Rs. 4999 or more |
+      | EXPIRED20 | Zen Mini Speaker | 1   | 1999  | This coupon has expired                      |
+      | SAVE99    | Zen Mini Speaker | 1   | 1999  | Coupon code is not valid                     |

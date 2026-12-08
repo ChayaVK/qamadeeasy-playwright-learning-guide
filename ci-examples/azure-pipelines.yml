@@ -1,3 +1,4 @@
+# #region all
 # Azure DevOps pipeline for the framework. Put it at the root of the repository.
 trigger:
   branches:
@@ -56,3 +57,4 @@ steps:
       targetPath: qamadeeasy-playwright-framework/playwright-report
       artifact: playwright-report
     displayName: Upload the HTML report
+# #endregion

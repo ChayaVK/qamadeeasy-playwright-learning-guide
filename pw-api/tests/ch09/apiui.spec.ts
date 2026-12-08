@@ -1,12 +1,10 @@
 import { test, expect } from '@playwright/test';
 import { ApiClient } from '../../api/ApiClient';
 
+// #region setup
 test('cart set up through the API, checked in the browser', async ({ page }) => {
-  const api = new ApiClient(page.request);                  // page.request shares the page's cookies
-  await api.login('diya.menon@example.com', 'Customer@123');
-  await page.request.post('/api/auth/login', {              // log the browser in too, through the API
-    data: { email: 'diya.menon@example.com', password: 'Customer@123' },
-  });
+  const api = new ApiClient(page.request);                  // page.request shares the page's cookies,
+  await api.login('diya.menon@example.com', 'Customer@123');  // so this logs the browser in too
   await api.emptyCart();
   await api.addToCart(27, 2);                               // 2 × Aero Wireless Mouse
 
@@ -16,7 +14,9 @@ test('cart set up through the API, checked in the browser', async ({ page }) => 
   await expect(page.getByTestId('item-qty')).toHaveText('2');
   await expect(page.getByTestId('total')).toContainText('2,998');
 });
+// #endregion
 
+// #region verify
 test('order placed in the browser, checked through the API', async ({ page }) => {
   await page.goto('/login');
   await page.getByLabel('Email').fill('customer@qamadeeasy.shop');
@@ -37,3 +37,4 @@ test('order placed in the browser, checked through the API', async ({ page }) =>
   expect(order.status).toBe('Placed');
   expect(order.items[0]).toMatchObject({ name: 'Pulse Buds Pro', qty: 1 });
 });
+// #endregion

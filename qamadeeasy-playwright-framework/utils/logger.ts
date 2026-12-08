@@ -1,5 +1,6 @@
 import { test } from '@playwright/test';
 
+// #region logger
 type Level = 'info' | 'warn' | 'error';
 
 /** Prints a timestamped line, and keeps every line in the test's report as a "log" attachment. */
@@ -27,3 +28,4 @@ export async function attachLog() {
     lines.delete(info.testId);
   }
 }
+// #endregion

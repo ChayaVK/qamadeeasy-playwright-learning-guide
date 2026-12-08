@@ -1,6 +1,7 @@
 import { Locator, Page } from '@playwright/test';
 import { step } from '../utils/step';
 
+// #region header
 export class Header {
   readonly searchBox: Locator;
   readonly cartLink: Locator;
@@ -27,3 +28,4 @@ export class Header {
     await this.cartLink.click();
   }
 }
+// #endregion

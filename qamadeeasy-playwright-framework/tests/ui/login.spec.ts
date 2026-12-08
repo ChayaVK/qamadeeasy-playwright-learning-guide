@@ -1,5 +1,6 @@
 import { test, expect } from '../../fixtures';
 
+// #region fresh
 test.describe('login page', () => {
   test.use({ storageState: { cookies: [], origins: [] } }); // start logged out
 
@@ -16,3 +17,4 @@ test.describe('login page', () => {
     await expect(loginPage.error).toHaveText('Email or password is incorrect');
   });
 });
+// #endregion

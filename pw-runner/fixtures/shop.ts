@@ -1,5 +1,6 @@
 import { test as base, expect, Page } from '@playwright/test';
 
+// #region types
 export type Shopper = { email: string; password: string; firstName: string };
 export type ShopOptions = { shopper: Shopper };                    // options can be set in the config
 
@@ -10,7 +11,9 @@ type ShopFixtures = ShopOptions & {
 type WorkerFixtures = {
   runId: string;                                                     // one value per worker
 };
+// #endregion
 
+// #region extend
 export const test = base.extend<ShopFixtures, WorkerFixtures>({
   shopper: [{ email: 'customer@qamadeeasy.shop', password: 'Customer@123', firstName: 'Asha' }, { option: true }],
 
@@ -41,3 +44,4 @@ export const test = base.extend<ShopFixtures, WorkerFixtures>({
 });
 
 export { expect };
+// #endregion

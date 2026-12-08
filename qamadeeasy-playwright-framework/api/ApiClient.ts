@@ -1,6 +1,7 @@
 import { APIRequestContext, expect } from '@playwright/test';
 import type { Product, ProductPage } from './types';
 
+// #region client
 export class ApiClient {
   private token?: string;
 
@@ -58,3 +59,4 @@ export class ApiClient {
     return response.json();
   }
 }
+// #endregion

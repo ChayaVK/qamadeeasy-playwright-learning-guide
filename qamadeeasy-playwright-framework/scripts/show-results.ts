@@ -1,6 +1,7 @@
 import ExcelJS from 'exceljs';
 import { readSheet, cellValue } from '../utils/excel';
 
+// #region show
 // Prints the results workbook, to check what the tests wrote.
 async function main() {
   const file = 'results/checkout-results.xlsx';
@@ -18,3 +19,4 @@ async function main() {
   console.log('Summary: Passed =', cellValue(passed), '| formula:', (passed.value as { formula: string }).formula);
 }
 await main();
+// #endregion

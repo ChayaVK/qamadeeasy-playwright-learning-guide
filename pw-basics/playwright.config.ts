@@ -1,5 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// #region config
 export default defineConfig({
   testDir: './tests',
   reporter: 'list',
@@ -10,3 +11,4 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
   ],
 });
+// #endregion

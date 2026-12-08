@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 
+// #region nested
 test.describe('login page', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/login');
@@ -29,3 +30,4 @@ test.describe('login page', () => {
     });
   });
 });
+// #endregion

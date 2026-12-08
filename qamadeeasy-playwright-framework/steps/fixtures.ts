@@ -4,12 +4,15 @@ import { test as frameworkTest } from '../fixtures';
 import { ApiClient } from '../api/ApiClient';
 import { config } from '../config/env';
 
+// #region ctx
 /** Values one step remembers for a later step of the same scenario */
 export type ScenarioContext = {
   orderId?: number;
   createdProductId?: number;
 };
+// #endregion
 
+// #region test
 export const test = mergeTests(bddTest, frameworkTest).extend<{ ctx: ScenarioContext; adminApi: ApiClient }>({
   // a fresh, empty notebook for every scenario
   ctx: async ({}, use) => use({}),
@@ -26,5 +29,8 @@ export const test = mergeTests(bddTest, frameworkTest).extend<{ ctx: ScenarioCon
     await request.dispose();
   },
 });
+// #endregion
 
+// #region bdd
 export const { Given, When, Then, Before, After } = createBdd(test);
+// #endregion

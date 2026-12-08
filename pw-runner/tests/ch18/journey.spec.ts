@@ -1,5 +1,6 @@
 import { test, expect } from '../../fixtures/shop';
 
+// #region journey
 test('a shopper buys a mouse in every browser', { tag: '@journey' }, async ({ loggedInPage: page, shopper }) => {
   await test.step('find the product', async () => {
     await page.goto('/products?search=mouse');
@@ -19,3 +20,4 @@ test('a shopper buys a mouse in every browser', { tag: '@journey' }, async ({ lo
   });
   console.log(`${shopper.firstName} placed an order`);
 });
+// #endregion

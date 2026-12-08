@@ -2,6 +2,7 @@ import ExcelJS from 'exceljs';
 import fs from 'fs';
 import path from 'path';
 
+// #region cell
 /** Turns any kind of Excel cell into a plain value: text, number, boolean or Date. */
 export function cellValue(cell: ExcelJS.Cell): string | number | boolean | Date {
   const v = cell.value;
@@ -15,7 +16,9 @@ export function cellValue(cell: ExcelJS.Cell): string | number | boolean | Date 
   }
   return v as string | number | boolean;
 }
+// #endregion
 
+// #region read
 /** Reads one sheet into a list of objects, using the first row as the field names. */
 export async function readSheet<T>(file: string, sheetName: string): Promise<T[]> {
   const workbook = new ExcelJS.Workbook();
@@ -33,7 +36,9 @@ export async function readSheet<T>(file: string, sheetName: string): Promise<T[]
   });
   return rows;
 }
+// #endregion
 
+// #region write
 export interface RowResult {
   id: string;
   status: 'Passed' | 'Failed' | 'Skipped';
@@ -42,6 +47,7 @@ export interface RowResult {
   message?: string;
 }
 
+// #region jsonl
 /** Saves one row's result straight away, one JSON line per row, so nothing is lost if a worker restarts. */
 export function saveResult(file: string, result: RowResult): void {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -57,6 +63,7 @@ export function loadResults(file: string): RowResult[] {
     .filter(Boolean)
     .map((line) => JSON.parse(line));
 }
+// #endregion
 
 /** Copies the data file, adds result columns with colours, and a Summary sheet with formulas. */
 export async function writeResults(input: string, output: string, sheetName: string, results: RowResult[]) {
@@ -103,3 +110,4 @@ export async function writeResults(input: string, output: string, sheetName: str
 
   await workbook.xlsx.writeFile(output);
 }
+// #endregion

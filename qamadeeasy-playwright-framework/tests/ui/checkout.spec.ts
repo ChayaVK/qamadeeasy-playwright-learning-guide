@@ -1,6 +1,7 @@
 import { test, expect } from '../../fixtures';
 import { log } from '../../utils/logger';
 
+// #region checkout
 test(
   'a customer places an order and it is saved',
   { tag: ['@smoke', '@checkout'] },
@@ -20,3 +21,4 @@ test(
     expect(order.items[0]).toMatchObject({ name: 'Zen Mini Speaker', qty: 1 });
   },
 );
+// #endregion

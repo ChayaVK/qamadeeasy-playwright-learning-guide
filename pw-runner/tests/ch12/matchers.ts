@@ -1,5 +1,6 @@
 import { expect as base, Locator } from '@playwright/test';
 
+// #region extend
 export const expect = base.extend({
   async toShowRupees(locator: Locator, expected: number) {
     const text = (await locator.textContent()) ?? '';
@@ -12,3 +13,4 @@ export const expect = base.extend({
     };
   },
 });
+// #endregion

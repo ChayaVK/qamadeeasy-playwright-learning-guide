@@ -4,6 +4,7 @@ import { newCustomer } from '../../utils/factory';
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
+// #region json
 type BadLogin = { case: string; email: string; password: string; error: string };
 const badLogins = readJson<BadLogin[]>('data/bad-logins.json');
 
@@ -14,7 +15,9 @@ for (const row of badLogins) {
     await expect(loginPage.error).toContainText(row.error);
   });
 }
+// #endregion
 
+// #region faker
 test('a brand-new customer can register', async ({ page }) => {
   const customer = newCustomer();
   console.log('New customer:', customer.name, customer.email);
@@ -28,3 +31,4 @@ test('a brand-new customer can register', async ({ page }) => {
   await page.getByRole('button', { name: 'Create account' }).click();
   await expect(page).toHaveURL(/login\?registered=1/);
 });
+// #endregion

@@ -2,6 +2,7 @@ import { test as setup, expect } from '@playwright/test';
 import fs from 'fs';
 import { config } from '../../config/env';
 
+// #region setup
 // fullyParallel would run these at the same time; the reset must finish before the login
 setup.describe.configure({ mode: 'serial' });
 
@@ -18,3 +19,4 @@ setup('log in as the admin and save the session', async ({ request }) => {
 setup('clear old results', async () => {
   fs.rmSync('results', { recursive: true, force: true });
 });
+// #endregion

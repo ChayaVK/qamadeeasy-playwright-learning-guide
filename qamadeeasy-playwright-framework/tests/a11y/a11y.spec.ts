@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+// #region axe
 test('the login page has no accessibility problems', { tag: '@a11y' }, async ({ page }, testInfo) => {
   await page.goto('/login');
   const results = await new AxeBuilder({ page })
@@ -12,7 +13,9 @@ test('the login page has no accessibility problems', { tag: '@a11y' }, async ({ 
   });
   expect(results.violations).toEqual([]);
 });
+// #endregion
 
+// #region found
 test('the accessibility playground page: what axe finds', { tag: '@a11y' }, async ({ page }) => {
   await page.goto('/playground/accessibility');
   const results = await new AxeBuilder({ page }).include('#a11y-area').analyze();
@@ -29,7 +32,9 @@ test('the fixed version passes', { tag: '@a11y' }, async ({ page }) => {
   const results = await new AxeBuilder({ page }).include('#a11y-area').analyze();
   expect(results.violations).toEqual([]);
 });
+// #endregion
 
+// #region aria
 test('the login form keeps its structure', { tag: '@a11y' }, async ({ page }) => {
   await page.goto('/login');
   await expect(page.locator('#login-form')).toMatchAriaSnapshot(`
@@ -41,3 +46,4 @@ test('the login form keeps its structure', { tag: '@a11y' }, async ({ page }) =>
     - button "Log in"
   `);
 });
+// #endregion

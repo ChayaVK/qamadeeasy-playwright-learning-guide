@@ -1,3 +1,4 @@
+# #region all
 name: Update visual baselines
 
 on:
@@ -7,6 +8,7 @@ permissions:
   contents: write         # this workflow commits the new pictures
 
 jobs:
+  # #region make
   make:
     runs-on: ubuntu-latest
     container:
@@ -26,7 +28,9 @@ jobs:
         with:
           name: baselines
           path: qamadeeasy-playwright-framework/tests/visual/
+  # #endregion
 
+  # #region commit
   commit:
     needs: make
     runs-on: ubuntu-latest
@@ -44,3 +48,5 @@ jobs:
           git diff --cached --quiet && echo "No changes" && exit 0
           git commit -m "Update visual baselines"
           git push
+  # #endregion
+# #endregion

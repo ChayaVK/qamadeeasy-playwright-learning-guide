@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 
+// #region locale
 test.use({
   locale: 'de-DE',                   // German language and number format
   timezoneId: 'Europe/Berlin',
@@ -14,3 +15,4 @@ test('a German user, in Berlin, in dark mode', async ({ page }) => {
   console.log('Price format:', await cell(/Price format/).textContent());
   await expect(cell(/Color scheme/)).toHaveText('Dark');
 });
+// #endregion

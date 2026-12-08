@@ -5,6 +5,7 @@ import { ProductPage } from '../pages/ProductPage';
 import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
 
+// #region pages
 type Pages = {
   loginPage: LoginPage;
   productsPage: ProductsPage;
@@ -20,3 +21,4 @@ export const test = base.extend<Pages>({
   cartPage: async ({ page }, use) => use(new CartPage(page)),
   checkoutPage: async ({ page }, use) => use(new CheckoutPage(page)),
 });
+// #endregion

@@ -5,6 +5,7 @@ test.describe.configure({ mode: 'serial' });   // each step uses the product mad
 let token: string;
 let productId: number;
 
+// #region login
 test.beforeAll(async ({ request }) => {
   const login = await request.post('/api/auth/login', {
     data: { email: 'admin@qamadeeasy.shop', password: 'Admin@123' },   // sent as JSON
@@ -12,7 +13,9 @@ test.beforeAll(async ({ request }) => {
   expect(login.status()).toBe(200);
   token = (await login.json()).token;
 });
+// #endregion
 
+// #region post
 test('POST creates a product', async ({ request }) => {
   const response = await request.post('/api/products', {
     headers: { Authorization: `Bearer ${token}` },
@@ -23,7 +26,9 @@ test('POST creates a product', async ({ request }) => {
   productId = product.id;
   console.log('Created product', productId, product.name);
 });
+// #endregion
 
+// #region put
 test('PUT replaces it, PATCH changes one field', async ({ request }) => {
   const auth = { Authorization: `Bearer ${token}` };
   const put = await request.put(`/api/products/${productId}`, {
@@ -38,7 +43,9 @@ test('PUT replaces it, PATCH changes one field', async ({ request }) => {
   console.log('After PUT and PATCH:', updated.name, updated.price);
   expect(updated).toMatchObject({ name: 'Kite HDMI Cable 2m', price: 549 });
 });
+// #endregion
 
+// #region delete
 test('DELETE removes it', async ({ request }) => {
   const del = await request.delete(`/api/products/${productId}`, {
     headers: { Authorization: `Bearer ${token}` },
@@ -48,3 +55,4 @@ test('DELETE removes it', async ({ request }) => {
   expect(gone.status()).toBe(404);
   console.log('After DELETE, GET answers', gone.status());
 });
+// #endregion

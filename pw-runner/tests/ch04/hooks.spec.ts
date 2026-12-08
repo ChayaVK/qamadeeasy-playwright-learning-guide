@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('cart page', () => {
+// #region hooks
+test.describe('locators page', () => {
   test.beforeAll(async () => {
     console.log('beforeAll  – once, before the first test in this group');
   });
@@ -28,3 +29,4 @@ test.describe('cart page', () => {
     await expect(page.getByTestId('chosen-plan')).toHaveText('none');
   });
 });
+// #endregion

@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "Nova X1 Phone", "category": "Phones", "price": 24999, "stock": 12 },
+  { "id": 7, "name": "Orbit Pro 14 Laptop", "category": "Laptops", "price": 72999, "stock": 4 },
+  { "id": 12, "name": "Pulse Buds Pro", "category": "Audio", "price": 6999, "stock": 0 },
+  { "id": 27, "name": "Aero Wireless Mouse", "category": "Accessories", "price": 1499, "stock": 60 },
+  { "id": 30, "name": "Beam Smart Speaker", "category": "Audio", "price": 3999, "stock": 9 }
+]

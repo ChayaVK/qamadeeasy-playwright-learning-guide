@@ -1,0 +1,16 @@
+{
+  "name": "ts-basics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Practice project for Playwright with TypeScript, Part 1",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "dotenv": "^18.0.10",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}

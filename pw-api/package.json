@@ -1,0 +1,15 @@
+{
+  "name": "pw-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Practice project for Playwright with TypeScript, Part 4: API testing",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "22.15.3",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  }
+}

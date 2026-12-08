@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Product",
+  "type": "object",
+  "required": ["id", "name", "brand", "category", "price", "mrp", "rating", "stock", "image", "createdAt"],
+  "properties": {
+    "id": { "type": "integer", "minimum": 1 },
+    "name": { "type": "string", "minLength": 3 },
+    "brand": { "type": "string" },
+    "category": { "enum": ["Phones", "Laptops", "Audio", "Wearables", "Accessories"] },
+    "price": { "type": "integer", "exclusiveMinimum": 0 },
+    "mrp": { "type": "integer" },
+    "rating": { "type": "number", "minimum": 0, "maximum": 5 },
+    "reviews": { "type": "integer", "minimum": 0 },
+    "stock": { "type": "integer", "minimum": 0 },
+    "description": { "type": "string" },
+    "specs": { "type": "object", "additionalProperties": { "type": "string" } },
+    "image": { "type": "string", "pattern": "^/images/" },
+    "createdAt": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

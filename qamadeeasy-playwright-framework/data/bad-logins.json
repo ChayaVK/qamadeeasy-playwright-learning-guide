@@ -1,0 +1,15 @@
+[
+  {
+    "case": "wrong password",
+    "email": "customer@qamadeeasy.shop",
+    "password": "Wrong@123",
+    "error": "Email or password is incorrect"
+  },
+  { "case": "locked account", "email": "locked@qamadeeasy.shop", "password": "Locked@123", "error": "locked" },
+  {
+    "case": "unknown email",
+    "email": "nobody@qamadeeasy.shop",
+    "password": "Customer@123",
+    "error": "Email or password is incorrect"
+  }
+]

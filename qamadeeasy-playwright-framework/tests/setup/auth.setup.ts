@@ -1,0 +1,16 @@
+import { test as setup, expect } from '@playwright/test';
+import fs from 'fs';
+import { config } from '../../config/env';
+setup('reset the shop', async ({ request }) => {
+  await expect(await request.post('/api/reset')).toBeOK();
+});
+
+setup('log in as the admin and save the session', async ({ request }) => {
+  const login = await request.post('/api/auth/login', { data: config.admin });
+  await expect(login).toBeOK();
+  await request.storageState({ path: '.auth/admin.json' });
+});
+
+setup('clear old results', async () => {
+  fs.rmSync('results', { recursive: true, force: true });
+});

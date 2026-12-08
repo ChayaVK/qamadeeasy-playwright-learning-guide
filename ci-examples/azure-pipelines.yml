@@ -1,0 +1,58 @@
+# Azure DevOps pipeline for the framework. Put it at the root of the repository.
+trigger:
+  branches:
+    include: [main]
+
+pr:
+  branches:
+    include: [main]
+
+schedules:
+  - cron: '30 20 * * *'          # 20:30 UTC every day = 02:00 in India
+    displayName: Nightly
+    branches:
+      include: [main]
+    always: true                 # run even if nothing changed
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  CI: 'true'
+
+steps:
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '22.x'
+    displayName: Use Node.js 22
+
+  - script: npm ci
+    workingDirectory: qamadeeasy-playwright-framework
+    displayName: Install packages
+
+  - script: npx playwright install --with-deps
+    workingDirectory: qamadeeasy-playwright-framework
+    displayName: Install browsers
+
+  - script: npx playwright test --project=chromium --project=firefox --project=webkit --project=api
+    workingDirectory: qamadeeasy-playwright-framework
+    displayName: Run the tests
+    # For a QA server, secret variables must be passed in by name:
+    # env:
+    #   TEST_ENV: qa
+    #   ADMIN_PASSWORD: $(ADMIN_PASSWORD)
+
+  - task: PublishTestResults@2
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: qamadeeasy-playwright-framework/results/junit.xml
+      testRunTitle: Playwright
+    displayName: Publish test results
+
+  - task: PublishPipelineArtifact@1
+    condition: succeededOrFailed()
+    inputs:
+      targetPath: qamadeeasy-playwright-framework/playwright-report
+      artifact: playwright-report
+    displayName: Upload the HTML report

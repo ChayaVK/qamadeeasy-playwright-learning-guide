@@ -40,9 +40,8 @@ jobs:
       - run: npx playwright install --with-deps ${{ matrix.project }}
       - name: Run ${{ matrix.project }}, shard ${{ matrix.shard }}
         run: npx playwright test --project=${{ matrix.project }} --shard=${{ matrix.shard }} --grep="${{ github.event.inputs.grep }}" --reporter=blob
-      - name: Name the blob report
-        if: ${{ !cancelled() }}
-        run: mv blob-report/report.zip "blob-report/report-${{ matrix.project }}-${{ strategy.job-index }}.zip"
+        env:
+          PLAYWRIGHT_BLOB_OUTPUT_NAME: report-${{ matrix.project }}-${{ strategy.job-index }}.zip   # a different name per job
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:

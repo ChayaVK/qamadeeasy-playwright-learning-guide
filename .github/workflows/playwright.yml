@@ -42,3 +42,18 @@ jobs:
           name: playwright-report
           path: qamadeeasy-playwright-framework/playwright-report/
           retention-days: 14
+      - name: Build the Allure report
+        if: ${{ !cancelled() }}
+        run: npx allure generate allure-results -o allure-report
+
+      - name: Upload the Allure report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: allure-report
+          path: qamadeeasy-playwright-framework/allure-report/
+          retention-days: 14
+
+      - name: Write a summary on the run page
+        if: ${{ !cancelled() }}
+        run: npx tsx scripts/ci-summary.ts >> "$GITHUB_STEP_SUMMARY"
